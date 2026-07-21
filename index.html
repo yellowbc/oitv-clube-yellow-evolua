@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAIWElEQVR42rWXe4xV1RXGf2vvc+577oDgIMiQKgi+KFBUoEUKCkXQWlvC2LSmTVvtM9JYY4kSoWNr1BJK1MYmpq2Jta+LGrHR1ooW64MaBESl4aXoCMpjQGbmzn2cc/Ze/ePOTEHBEGt3sv/ZZ+29vrPXXt9an3DcoVJilWmjzQHckX1uhAYy12sy26ubpOhIFV8AEDVlQXYbsZuMBGsk0ScWV6e/A1CiZNtY6EH0WF7kWIvLUNOOeIDb82vHq5FrveoXAglaQHCa4ElQtO8QwRBgJQAUp8l+EVkd+OCuG3o/89r7z/xQAA3EbW4Zj+ayhUG3KFwbSjpV1wqexIOookaQo/YqqoJ4UDEEJi05Yq1FgtxdLR9e2s7llf6zjwug3+DWwj/ODAgfCCQ9uaJdgCaA5X1OPyR8CjiQICdFEo02JMRXLSnP2vp+EAMHLqRkV9Hmbmt+erL48DHBDKtrJRYkOF6oTgyJJmnJhYrfpya+9Mauizb0+xoA0B+fO5rWnuExzwnSEmkt6XP+Pw9Fk5RkAkX3x/jpS3tm7uj3aUAFYAUvZBOlZLEt8cfovO+RBrHWEottsUppBS9k+zPNlFhl2hFfK9TaM5KfWNNKzMfo/AgYQU0rcUbyEyuFWns74kusMgLIHU3PjfXqXtEgst5hVBuPzQQOdQbVo5+AiCJG8c5grEP9B22OSy4Yb7HOiP3k4p7p2w2gsY+vC8mmug8X1UWhSB9n9B4eTBKFyBEcIqIk9RTVrgIiSqWriIuD4/HMB65BcZqSbCr28XWAmltb1gzzThZo/iDzb/mVHXzaO8RxGjGeuUvvZcSEHSRxiBiPsZ44SjFi0namXP0ocT3N9EV/ZvBp7+KiEBM0ssvYBt+IUei7LTHav2ZrWgH8guX551uMVu28TMoMPdxZ9MPHvyFX/PIXHK4NY8p3VjP1+w/zXsdw4loGF6WIKxmq9SIjJm/jgm+vJo4yXPjDEkNO30NUz1I7XMAlAZWuJlAh6s2gzhBXU8SVdGOtnBNP7ENJD41NMs+gcjEYDYNYV119I0NG72b2937N1O8+wkPXLKZzbysXfPNRrlr9Y67801KGnLqHWleBelceQakebiKupkk3VVjwm9v41t8XcdnP7ybI1mi7/6fkTurhvG88xoXX/xETOK78/U/IDelWn4SKuNkG3MTEOwmyNdN7cDCPL/4Bl92znJ1rzmPzX+Zw+qc2Mu/2e9h0/3xILF+8azlJLYUJE0QUEyZEvRnmLruXwaP2sepHNzPm4peY9NUnyRZ7OfuKZzn3S88w8ctPMW7+Ok45Zxdd7w41hDXxXicaVWn1ONRZ0vletj4+jZ4drbz60CycWIaO3o2KcvLYDrr2DqFj41lkmnuJe7PEmkK9IerNcurkbWz63Vw2vTSXLatn0Hr+v1l/36VMW1Si98Ag3tk8hlk338emBz5HHGVRG4FKq0F8QfENvlDBhgnZ5jJBOiKldXZvOJOou4BzBheFvPXsBOrdOU6ZvI2W0bsIM3XGzf8XW1bPYMYNf+Dya1Yy+euPs/Wv03jjmUkMOuNt3t08hp1Pns9JZ73J9iemEtq6eA8qvmAvSn1tKWAaRbWRqS4J2L3+LKKeDLXuAh0vjGfsJS8CsGvtJA69PoLC8IMc2j6SvVtG09y6n3+u+AoCjL5wPS/99vO8UpoNXki682x7YioHX2+luvckdjw5BbG+v7io/Cz/9GGEZsUriIh1JNU0SRRiAwcKsUtRJ0+aXtKZCi4OqLkCaamQLvbiohBXD6n7HDFpQmpkwl5AqcVNhNQAJSZDLtuFCZyKWkHpChB92xI0JyYmKucZO2c94y5dx6sPzsQnllS+Rr0nS7qpwqgpW+g5MISoO0vnrlOpdRYZM2c9ndtHkdRDVKE4/CDl/YNRb0hqIUEmwhiPhI7qoSKVg0XKB5pJBwaHezsw2JetBOc4xKNibZggxjN+wVriWopDbw2nZdybqLd07hxJ2FQlUywzbPzrvPbgLJJailShwumztuKdQesBLWd2kG95j3pPluKITg7uaKXek2PIuA6eX3kleOutBEaVlwMv+pSiV6kXCbN1Ol48m71bPkFUzvWlWJYwEyHWkdQaDBlkIoz1lPcNJipncXHAng3jGqGohaSaqoycvJWOF88hzNUanGE9wyfspHvPUIJULKqBILJGbs2vGabIayJmqCdR9Va8MxjjG02W9agXUEGMbySLF1QFm4px9VSDbvsmoo2HHAeNYqbSoGZRfGKxYayGQFRdp8C5Zknv7H2CPJyRPIAT6wlSMRK4/5JN4LBhglhFrMeECUEqBhWCdIRNxQ3bwDdsAkeYqw/YifWIaGMPuIYv+9CS3tn7TKNfkJWRViPBCoqqNv4YHUiWRrlV+qYMlN+jbI/83ndrA/satipYibQahSZcCYgpUTJLyrO2etydWWmy2mhA/y9D0SQrTdbj7lzcM31biZIRUFkGUmRdulaorwskNSHSSvLxd0WapCUXxBptzpRHT+umtd4Oavo7iev5dFUkafO4/WGjgUw+zj8PJRM43H6RpO16RlX7+xMD0I74hZTsTT1zthuj84B9ackFisYMRPAjt+VxWvIBsM8YnXdTz5ztCynZfpVk+i1X0eZKlOzirs9udJrMVNUNeWkOG627Jn1i48T9Nm5Q8jIoVPUbnCYzF3d9dmPpCE1wFACAtj4QS8qztlbLh2bEWlsREEZZKQaGQEA94PQYYHRADak3BJKVYhAQRrFWV1TLh2YcSxWdkDhdnn/+3MQki9T7K6wJTz4hcerjA2LMIx9JnH6YPPeBXOI1nq3qJwAjvbgmAKO2B9gtYjYbCdeYRP92ovL8PxD7Yb832VzOAAAAAElFTkSuQmCC">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://oitv-clube-yellow-evolua.vercel.app/">
+<meta property="og:title" content="Até 20% de desconto na conta de luz · Benefício Oi TV + Clube Yellow">
+<meta property="og:description" content="Energia limpa por assinatura, sem obra e sem investimento. Simule sua economia em 10 segundos e ganhe o Clube Yellow grátis por até 12 meses.">
+<meta property="og:image" content="https://oitv-clube-yellow-evolua.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://oitv-clube-yellow-evolua.vercel.app/og-image.jpg">
+<title>Oi TV + Clube Yellow + Evolua · Até 20% de desconto</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --amber-top:#FFCB3D; --amber-bot:#FF9600;
+  --purple:#830CBC; --purple-d:#6A0A99; --plum:#4A086C;
+  --lemon:#FFEE0D; --white:#ffffff; --ink:#2A0B3D;
+  --card:#ffffff; --muted:#7a5a86; --line:#Eee0F5;
+  --shadow:0 18px 40px rgba(74,8,108,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Outfit',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--amber-top) 0%,var(--amber-bot) 78%);
+  background-attachment:fixed;min-height:100vh;line-height:1.5;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+.deco{position:fixed;pointer-events:none;z-index:0}
+.deco svg{width:100%;height:auto;display:block}
+.deco-bolt{right:-60px;top:8%;width:340px;opacity:.16}
+.deco-sun{left:-46px;bottom:7%;width:250px;opacity:.12}
+
+/* header */
+header{position:relative;z-index:5;background:#fff;box-shadow:0 2px 18px rgba(74,8,108,.10);padding:14px 0}
+.brand{display:flex;align-items:center;gap:16px}
+.ylogo{width:64px;height:64px;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(74,8,108,.25))}
+.brand .x{color:#C9B7D6;font-weight:700;font-size:22px}
+.evlogo{height:46px;width:auto;flex:0 0 auto}
+@media(max-width:400px){.ylogo{width:56px;height:56px}.evlogo{height:44px}}
+.tagline{margin-left:auto;font-size:11px;white-space:nowrap;font-weight:700;color:var(--purple);
+  background:#F4ECF9;padding:7px 14px;border-radius:20px;letter-spacing:.3px}
+@media(max-width:560px){.tagline{display:none}}
+
+/* hero */
+.hero{position:relative;z-index:2;padding:38px 0 10px}
+.eyebrow{display:inline-block;background:#fff;color:var(--purple);font-weight:700;
+  font-size:12.5px;letter-spacing:1.5px;padding:8px 16px;border-radius:20px;text-transform:uppercase}
+.hero h1{font-family:'Outfit';font-weight:800;color:var(--purple);
+  font-size:clamp(32px,7vw,46px);line-height:1.03;margin:18px 0 14px;letter-spacing:-.5px}
+.hero h1 .hl{color:var(--plum)}
+.hero p{font-size:17px;color:var(--plum);max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{background:rgba(255,255,255,.85);color:var(--purple);font-weight:600;
+  font-size:13px;padding:7px 14px;border-radius:20px}
+
+/* card / simulator */
+.card{position:relative;z-index:2;background:var(--card);border-radius:24px;
+  box-shadow:0 10px 34px rgba(74,8,108,.14), 0 2px 8px rgba(74,8,108,.08);
+  border:1px solid rgba(131,12,188,.06);padding:28px 24px;margin:28px 0}
+.card h2{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+label{display:block;font-weight:600;font-size:13.5px;color:var(--plum);margin:14px 0 7px}
+.field{position:relative}
+.field .rs{position:absolute;left:16px;top:50%;transform:translateY(-50%);
+  font-weight:700;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],select{
+  width:100%;border:1.6px solid var(--line);border-radius:13px;padding:15px 16px;
+  font-size:16px;font-family:inherit;color:var(--ink);background:#fff;transition:.15s}
+input.rsi{padding-left:38px}
+input:focus,select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px rgba(131,12,188,.12)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg3{grid-template-columns:1fr 1fr 1fr}
+.fixgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fixgrid label{margin-top:14px}
+.fixfield{border:1.6px solid var(--line);background:#faf8fc;border-radius:13px;padding:15px 16px;
+  font-size:16px;color:var(--plum);font-weight:600}
+.lblhint{font-weight:400;color:var(--muted);font-size:11.5px}
+.segbtn{border:1.6px solid var(--line);background:#fff;border-radius:13px;padding:13px 8px;
+  font-family:inherit;font-weight:600;font-size:14.5px;color:var(--muted);cursor:pointer;transition:.15s}
+.segbtn.active{border-color:var(--purple);color:var(--purple);background:#faf4fe;
+  box-shadow:0 0 0 3px rgba(131,12,188,.10)}
+
+.btn{width:100%;border:none;cursor:pointer;font-family:inherit;font-weight:700;
+  font-size:17px;padding:17px;border-radius:40px;transition:.15s;display:flex;
+  align-items:center;justify-content:center;gap:10px}
+.btn-primary{background:linear-gradient(180deg,#9A1FD6,#830CBC);color:#fff;margin-top:22px;
+  box-shadow:0 8px 22px rgba(131,12,188,.35)}
+.btn-primary:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 10px 26px rgba(131,12,188,.42)}
+.btn-primary .arw{color:var(--lemon);font-weight:800}
+.btn-ghost{background:#fff;color:var(--purple);border:2px solid var(--purple)}
+.btn-ghost:hover{background:#faf4fe}
+
+/* result */
+#result{display:none}
+.result-head{font-size:13px;font-weight:700;letter-spacing:1.5px;color:var(--purple);
+  text-transform:uppercase;margin-bottom:6px}
+.econ{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.econ .big{font-family:'Big Shoulders Display';font-weight:800;font-size:64px;
+  color:var(--purple);line-height:.9}
+.econ .per{font-size:16px;color:var(--muted);font-weight:600}
+.econ-year{margin-top:6px;color:var(--plum);font-size:15px}
+.gift{margin-top:20px;background:var(--purple);border-radius:16px;padding:18px 20px;
+  display:flex;align-items:center;gap:16px}
+.gift .n{font-family:'Big Shoulders Display';font-weight:800;font-size:52px;color:var(--lemon);line-height:.85}
+.gift .t{color:#fff}
+.gift .t b{color:var(--lemon)}
+.gift .t small{display:block;color:#e9d6f5;font-size:12.5px;margin-top:4px}
+.rnote{font-size:12.5px;color:var(--muted);margin-top:14px}
+.take{display:flex;gap:14px;align-items:flex-start;background:#FFF6D9;border-radius:16px;padding:16px 18px}
+.take-ico{font-size:26px;line-height:1}
+.take-t b{display:block;font-size:16.5px;color:var(--ink)}
+.take-t .hl25{color:var(--purple)}
+.take-t small{display:block;color:#6b5a2a;font-size:12.5px;margin-top:4px;line-height:1.45}
+.gift{margin-top:12px}
+.bill{margin-top:12px;display:flex;align-items:stretch;gap:10px}
+.bill-col{flex:1;background:#fff;border:1.6px solid var(--line);border-radius:14px;padding:12px 14px;text-align:center}
+.bill-col small{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.bill-col b{font-size:22px;color:var(--ink)}
+.bill-col.ok{border-color:var(--purple);background:#faf4fe}
+.bill-col.ok b{color:var(--purple)}
+.bill-arrow{align-self:center;color:var(--purple);font-weight:800;font-size:20px}
+.bill-note{margin-top:8px;font-size:13px;color:var(--plum);text-align:center}
+.bill-note b{color:var(--purple)}
+.clubbox{margin-top:12px;border:1.6px solid var(--line);border-radius:16px;padding:16px 18px}
+.clubbox-h{font-weight:700;font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--purple);margin-bottom:8px}
+.clublist{list-style:none}
+.clublist li{position:relative;padding-left:24px;font-size:13.5px;color:var(--ink);margin:6px 0}
+.clublist li::before{content:"✓";position:absolute;left:0;color:var(--purple);font-weight:800}
+.clubfoot{margin-top:8px;font-size:12.5px;color:var(--muted);font-style:italic}
+.clubtag{margin-top:12px;background:#faf4fe;border:1.6px dashed var(--purple);border-radius:14px;padding:12px 14px}
+.clubtag-row{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;color:var(--plum);line-height:1.5}
+.clubtag-row + .clubtag-row{margin-top:8px}
+.clubtag-ico{flex:0 0 auto;font-size:16px;line-height:1.3}
+.clubtag b{color:var(--purple)}
+.paybox{margin-top:12px;background:#F4ECF9;border-radius:16px;padding:14px 18px}
+.paybox b{display:block;font-size:14px;color:var(--plum)}
+.paybox small{display:block;font-size:12.5px;color:var(--plum);margin-top:4px;line-height:1.5}
+
+/* steps */
+.steps{position:relative;z-index:2;margin:30px 0}
+.steps h3{color:var(--plum);font-weight:800;font-size:15px;text-align:center;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+.steprow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:#fff;border-radius:16px;padding:16px 8px;text-align:center;
+  box-shadow:0 6px 18px rgba(74,8,108,.10)}
+.step .sn{width:26px;height:26px;border-radius:50%;background:var(--purple);color:var(--lemon);
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.step b{display:block;font-size:12.5px;color:var(--ink)}
+.step small{font-size:10.5px;color:var(--muted)}
+
+/* form success */
+#success{display:none;text-align:center}
+#success .ok{width:64px;height:64px;border-radius:50%;background:#eaf7ec;margin:0 auto 14px;
+  display:flex;align-items:center;justify-content:center}
+#success h2{color:var(--purple)}
+#success p{color:var(--plum);margin-top:8px}
+
+/* footer */
+footer{position:relative;z-index:2;padding:24px 0 40px;text-align:center}
+.fine{font-size:11.5px;color:var(--plum);opacity:.85;max-width:560px;margin:0 auto;line-height:1.6}
+.sign{font-weight:700;color:var(--plum);margin-top:14px;font-size:13px}
+.err{color:#b4232a;font-size:13px;margin-top:8px;display:none}
+.drop{border:2px dashed #C9A0E8;border-radius:16px;background:#FBF7FE;padding:22px 16px;text-align:center;
+  cursor:pointer;transition:.15s}
+.drop:hover{border-color:var(--purple);background:#F6EDFC}
+.drop.ok{border-style:solid;border-color:#2E7D32;background:#F0F9F1}
+.drop-ico{font-size:26px;margin-bottom:6px}
+.drop-t b{display:block;font-size:14.5px;color:var(--purple)}
+.drop.ok .drop-t b{color:#2E7D32}
+.drop-t small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.drop-fmt{margin-top:10px;font-size:11.5px;color:var(--muted)}
+.oilogo{flex:0 0 auto;display:flex;align-items:center}
+.oilogo svg{height:52px;width:auto;display:block}
+.oilogo img{height:56px;width:auto;display:block}
+.brand{gap:12px}
+@media(max-width:480px){.oilogo svg{height:40px}.oilogo img{height:44px}}
+</style>
+</head>
+<body>
+<div class="deco deco-bolt" aria-hidden="true"><svg viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg"><polygon points="60,0 18,78 46,78 36,140 86,56 55,56" fill="#fff"/></svg></div>
+<div class="deco deco-sun" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><g fill="#fff"><circle cx="60" cy="60" r="26"/><g stroke="#fff" stroke-width="7" stroke-linecap="round"><line x1="60" y1="6" x2="60" y2="20"/><line x1="60" y1="100" x2="60" y2="114"/><line x1="6" y1="60" x2="20" y2="60"/><line x1="100" y1="60" x2="114" y2="60"/><line x1="21" y1="21" x2="31" y2="31"/><line x1="89" y1="89" x2="99" y2="99"/><line x1="99" y1="21" x2="89" y2="31"/><line x1="31" y1="89" x2="21" y2="99"/></g></g></svg></div>
+
+<header><div class="wrap"><div class="brand">
+  <span class="oilogo"><img src="./oi.png" alt="Oi TV"></span>
+  <span class="x">+</span>
+  <img class="ylogo" src="./yl.png" alt="Clube Yellow — Yellow Benefits Company">
+  <span class="x">+</span>
+  <img class="evlogo" src="./ev.png" alt="Evolua Energia">
+  <span class="tagline">Energia · MG (Cemig)</span>
+</div></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">Benefício exclusivo para clientes Oi TV</span>
+  <h1>Economize <span class="hl">até 20%</span> na conta de luz e ganhe o <span class="hl">Clube Yellow grátis</span> por até 12 meses</h1>
+  <p>Energia limpa por assinatura, sem obra e sem investimento. A energia continua chegando normalmente pela rede da Cemig — a sua cobrança passa a vir pela Evolua, já com desconto.</p>
+  <div class="chips"><span class="chip">Sem obra</span><span class="chip">Sem investimento</span><span class="chip">100% digital</span></div>
+</div></section>
+
+<div class="wrap">
+  <!-- SIMULATOR -->
+  <div class="card" id="simCard">
+    <h2>Simule sua economia</h2>
+    <p class="sub">Preencha os dados abaixo. Leva 10 segundos.</p>
+    <label>Tipo de cliente</label>
+    <div class="seg" id="tipoSeg">
+      <button type="button" class="segbtn active" data-v="pf" onclick="segSel(this)">Pessoa Física</button>
+      <button type="button" class="segbtn" data-v="pj" onclick="segSel(this)">Pessoa Jurídica</button>
+    </div>
+    <div class="fixgrid">
+      <div><label>Estado</label>
+        <div class="fixfield">Minas Gerais</div></div>
+      <div><label>Distribuidora</label>
+        <div class="fixfield">Cemig</div></div>
+    </div>
+    <label for="cidade">Cidade</label>
+    <input type="text" id="cidade" placeholder="Digite sua cidade" autocomplete="off">
+    <p class="hint" style="margin-top:6px">Atendemos, neste momento, os clientes da área da Cemig em Minas Gerais. O especialista confirma a cobertura na sua cidade.</p>
+    <label for="conta">Valor médio da sua conta de luz</label>
+    <div class="field"><span class="rs">R$</span>
+      <input type="text" id="conta" class="rsi" inputmode="numeric" placeholder="" autocomplete="off"></div>
+    <label>Tipo de ligação <span class="lblhint">(está escrito na sua conta de luz)</span></label>
+    <div class="seg seg3" id="ligSeg">
+      <button type="button" class="segbtn" data-v="mono" onclick="ligSel(this)">Monofásica</button>
+      <button type="button" class="segbtn active" data-v="bi" onclick="ligSel(this)">Bifásica</button>
+      <button type="button" class="segbtn" data-v="tri" onclick="ligSel(this)">Trifásica</button>
+    </div>
+    <p class="hint" style="margin-top:6px">Não sabe? Deixe em Bifásica — o especialista confirma depois.</p>
+    <div class="err" id="simErr"></div>
+    <button class="btn btn-primary" onclick="simular()">Ver minha economia <span class="arw">→</span></button>
+    <p class="hint">Simulação estimada. O valor exato é confirmado com a análise da sua conta.</p>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card" id="result">
+    <div class="result-head">O que você leva</div>
+
+    <div class="take">
+      <div class="take-ico">⚡</div>
+      <div class="take-t"><b><span class="hl25" id="rPct">até 20%</span> de desconto na energia</b>
+        <small>Sua cobrança passa a vir pela Evolua, já com o desconto aplicado. A Cemig continua entregando a energia normalmente.</small></div>
+    </div>
+
+    <div class="bill">
+      <div class="bill-col"><small>Sua conta hoje</small><b id="bHoje">R$ 400</b></div>
+      <div class="bill-arrow">→</div>
+      <div class="bill-col ok"><small>Estimativa com desconto</small><b id="bNova">R$ 338</b></div>
+    </div>
+    <p class="bill-note" id="bEcon">Economia estimada de até <b>R$ 62/mês</b> (R$ 740 no ano).</p>
+
+    <div class="gift">
+      <div class="n" id="rMeses">9</div>
+      <div class="t"><b id="rGiftTitle">meses de Clube Yellow grátis</b>
+        <small id="rValor">Você não paga a mensalidade de R$ 24,95 durante esse período — é por nossa conta.</small></div>
+    </div>
+
+    <div class="clubbox">
+      <div class="clubbox-h">O que vem no seu Clube Yellow</div>
+      <ul class="clublist">
+        <li>Telemedicina 24h + Clínica Online (consultas por vídeo, com prontuário)</li>
+        <li>Descontos em consultas e exames</li>
+        <li>Descontos em farmácias</li>
+        <li>Clube de vantagens: +3.000 parceiros (restaurantes, lojas, cinema, viagens)</li>
+        <li>Assistência funeral familiar</li>
+        <li>Seguro de acidentes pessoais</li>
+      </ul>
+      <div class="clubtag">
+        <div class="clubtag-row"><span class="clubtag-ico">👨‍👩‍👧‍👦</span><span><b>Cobertura familiar</b> em uma única assinatura — todos os benefícios valem para a sua família (apenas o seguro de acidentes pessoais é individual, do titular).</span></div>
+        <div class="clubtag-row"><span class="clubtag-ico">🔓</span><span><b>Sem fidelidade</b> — depois dos meses grátis, você continua no Clube só se quiser.</span></div>
+      </div>
+    </div>
+
+    <div class="paybox">
+      <b>E quanto eu pago?</b>
+      <small id="rPay">Nada para aderir. Você segue pagando apenas a sua conta de luz — agora com desconto — e não paga nada do Clube durante os meses grátis. Depois, se quiser continuar com o Clube, são R$ 24,95/mês.</small>
+    </div>
+
+    <p class="rnote" id="rNote">Estimativa: consumo de ~261 kWh/mês calculado pelo valor da sua conta e pela tarifa da Cemig. A faixa de consumo define os meses grátis. Tudo é confirmado pelo especialista na análise da fatura — sem compromisso.</p>
+    <button class="btn btn-primary" onclick="irContratar()">Quero contratar <span class="arw">→</span></button>
+  </div>
+</div>
+
+<!-- STEPS -->
+<section class="steps"><div class="wrap">
+  <h3>Como funciona</h3>
+  <div class="steprow">
+    <div class="step"><div class="sn">1</div><b>Simule</b><small>veja sua economia</small></div>
+    <div class="step"><div class="sn">2</div><b>Envie a conta</b><small>uma foto basta</small></div>
+    <div class="step"><div class="sn">3</div><b>Especialista</b><small>finaliza com você</small></div>
+    <div class="step"><div class="sn">4</div><b>Pronto</b><small>economia todo mês</small></div>
+  </div>
+</div></section>
+
+<div class="wrap">
+  <!-- CONTRACT FORM -->
+  <div class="card" id="formCard">
+    <h2>Quero contratar</h2>
+    <p class="sub">Deixe seus dados, envie sua conta de luz e a fatura da Oi TV. Um especialista finaliza tudo com você — sem burocracia.</p>
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" placeholder="Como podemos te chamar?">
+    <label for="zap">WhatsApp</label>
+    <input type="tel" id="zap" placeholder="(31) 90000-0000" inputmode="tel">
+    <label for="email">E-mail</label>
+    <input type="email" id="email" placeholder="voce@email.com">
+    <label>Anexe sua conta de luz</label>
+    <div class="drop" id="drop" onclick="document.getElementById('file').click()">
+      <div class="drop-ico" id="dropIco">⬆️</div>
+      <div class="drop-t" id="dropT"><b>Clique para anexar o arquivo</b><small>ou arraste e solte aqui</small></div>
+      <div class="drop-fmt">Formatos aceitos: JPG, PNG ou PDF · até 10 MB</div>
+    </div>
+    <input type="file" id="file" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none" onchange="fileSel(this)">
+    <label>Anexe sua fatura Oi TV atual (com o comprovante de pagamento)</label>
+    <div class="drop" id="drop2" onclick="document.getElementById('file2').click()">
+      <div class="drop-ico" id="dropIco2">⬆️</div>
+      <div class="drop-t" id="dropT2"><b>Clique para anexar a fatura Oi TV</b><small>ou arraste e solte aqui</small></div>
+      <div class="drop-fmt">Fatura Oi TV quitada · JPG, PNG ou PDF · até 10 MB</div>
+    </div>
+    <input type="file" id="file2" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" style="display:none" onchange="fileSel2(this)">
+    <div class="err" id="formErr"></div>
+    <button class="btn btn-primary" onclick="enviar()">Enviar e falar com especialista <span class="arw">→</span></button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="card" id="success">
+    <div class="ok"><svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M5 13l4 4L19 7" stroke="#2E7D32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Tudo certo!</h2>
+    <p>Recebemos seus dados. Um especialista Yellow vai te chamar no WhatsApp para finalizar sua contratação e confirmar sua economia.</p>
+  </div>
+</div>
+
+<footer><div class="wrap">
+  <p class="fine">Oferta exclusiva para clientes Oi TV com fatura quitada. Consumo médio mínimo: monofásico 164 · bifásico 184 · trifásico 234 kWh/mês. Válido na área de concessão da Cemig (MG). Não elegível: baixa renda/tarifa social, média e alta tensão, conta com débito em aberto ou que já receba desconto de outro serviço de energia. Saída com aviso de 90 dias. Valores da simulação são estimados e confirmados na análise da conta.</p>
+  <p class="sign">Parceria Oi TV + Clube Yellow + Evolua</p>
+</div></footer>
+
+<script>
+var TARIFA=1.20; // R$/kWh (referência)
+var MENS=24.95;  // mensalidade Clube Yellow
+function brl(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function brl0(v){return v.toLocaleString('pt-BR',{maximumFractionDigits:0});}
+function faixaMeses(kwh){ if(kwh<=120)return 3; if(kwh<=200)return 6; if(kwh<=300)return 9; return 12; }
+// Consumo mínimo Evolua (kWh/mês) por tipo de ligação
+var MINKWH={mono:164,bi:184,tri:234};
+// Desconto variável por faixa de consumo (base tabela Evolua) — teto máximo 20%
+function pctDesc(kwh){ if(kwh<=219)return 0.16; if(kwh<=499)return 0.18; return 0.20; }
+
+function segSel(btn){
+  document.querySelectorAll('#tipoSeg .segbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+function ligSel(btn){
+  document.querySelectorAll('#ligSeg .segbtn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+var CUSTO_DISP={mono:30,bi:50,tri:100};
+function simular(){
+  var err=document.getElementById('simErr'); err.style.display='none';
+  var raw=document.getElementById('conta').value.replace(/[^0-9,\.]/g,'').replace('.','').replace(',','.');
+  var conta=parseFloat(raw);
+  var cid=document.getElementById('cidade').value.trim();
+  var cidLetras=(cid.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g)||[]).length;
+  if(!cid){ err.textContent='Informe a sua cidade.'; err.style.display='block'; return; }
+  if(cidLetras<3 || !/^[A-Za-zÀ-ÖØ-öø-ÿ'’ .-]+$/.test(cid)){ err.textContent='Digite o nome completo da sua cidade.'; err.style.display='block'; return; }
+  if(!conta||conta<=0){ err.textContent='Informe o valor da sua conta de luz.'; err.style.display='block'; return; }
+
+  var lig=(document.querySelector('#ligSeg .segbtn.active')||{}).dataset ? document.querySelector('#ligSeg .segbtn.active').dataset.v : 'bi';
+  var ligNome=(lig==='mono'?'monofásica':lig==='tri'?'trifásica':'bifásica');
+  var kwh=Math.round(conta/TARIFA);
+  var min=MINKWH[lig]||184;
+
+  // Elegibilidade: abaixo do consumo mínimo da Evolua, a contratação não é possível
+  if(kwh<min){
+    document.getElementById('result').style.display='none';
+    err.innerHTML='Pelo consumo estimado (~'+kwh+' kWh/mês), a contratação ainda <b>não é elegível</b> — o mínimo para ligação '+ligNome+' é de '+min+' kWh/mês. Se a sua conta for maior, revise o valor; ou fale com um especialista para confirmar.';
+    err.style.display='block';
+    return;
+  }
+
+  var meses=faixaMeses(kwh);
+  var pct=pctDesc(kwh);                           // desconto variável por faixa (teto 20%)
+  var cd=CUSTO_DISP[lig]||50;
+  var comp=Math.max(0,(kwh-cd)*0.90);            // energia compensada (kWh)
+  var econ=comp*TARIFA*pct;                       // economia estimada sobre a energia compensada
+  var nova=Math.max(0,conta-econ);
+
+  document.getElementById('rPct').textContent='até '+Math.round(pct*100)+'%';
+  document.getElementById('bHoje').textContent='R$ '+brl0(conta);
+  document.getElementById('bNova').textContent='R$ '+brl0(nova);
+  document.getElementById('bEcon').innerHTML='Economia estimada de até <b>R$ '+brl0(econ)+'/mês</b> (R$ '+brl0(econ*12)+' no ano).';
+
+  document.getElementById('rMeses').textContent=meses;
+  document.getElementById('rGiftTitle').textContent=(meses===1?'mês':'meses')+' de Clube Yellow grátis';
+  document.getElementById('rNote').textContent='Como calculamos: estimamos seu consumo (~'+kwh+' kWh/mês) pela tarifa de referência (R$ 1,20/kWh) e aplicamos o desconto da sua faixa ('+Math.round(pct*100)+'%, variando de 16% a 20% conforme o consumo) sobre a energia compensada — parte da conta (iluminação pública e custo de disponibilidade) segue sendo cobrada pela distribuidora, por isso o desconto não incide sobre a fatura inteira. O valor exato é confirmado pelo especialista na análise da sua conta — sem compromisso.';
+
+  document.getElementById('result').style.display='block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function irContratar(){ document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'}); }
+function enviar(){
+  var err=document.getElementById('formErr'); err.style.display='none';
+  var n=document.getElementById('nome').value.trim();
+  var z=document.getElementById('zap').value.trim();
+  var e=document.getElementById('email').value.trim();
+  if(!n||!z||!e){ err.textContent='Preencha nome, WhatsApp e e-mail para continuar.'; err.style.display='block'; return; }
+  document.getElementById('formCard').style.display='none';
+  var s=document.getElementById('success'); s.style.display='block';
+  s.scrollIntoView({behavior:'smooth',block:'center'});
+}
+document.getElementById('conta').addEventListener('keydown',function(e){ if(e.key==='Enter')simular(); });
+function fileSel(inp){
+  var f=inp.files&&inp.files[0]; var d=document.getElementById('drop');
+  var t=document.getElementById('dropT'); var ico=document.getElementById('dropIco');
+  var err=document.getElementById('formErr'); err.style.display='none';
+  if(!f) return;
+  var okType=/\.(jpe?g|png|pdf)$/i.test(f.name);
+  var okSize=f.size<=10*1024*1024;
+  if(!okType){ inp.value=''; err.textContent='Formato não aceito. Envie JPG, PNG ou PDF.'; err.style.display='block'; return; }
+  if(!okSize){ inp.value=''; err.textContent='Arquivo acima de 10 MB. Envie um arquivo menor.'; err.style.display='block'; return; }
+  d.classList.add('ok'); ico.textContent='✅';
+  var kb=f.size>1048576 ? (f.size/1048576).toFixed(1)+' MB' : Math.round(f.size/1024)+' KB';
+  t.innerHTML='<b>'+f.name+'</b><small>'+kb+' · toque para trocar</small>';
+}
+(function(){
+  var d=document.getElementById('drop');
+  ['dragover','dragenter'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='#830CBC';});});
+  ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='';});});
+  d.addEventListener('drop',function(e){
+    var f=e.dataTransfer.files;
+    if(f&&f.length){ var inp=document.getElementById('file'); inp.files=f; fileSel(inp); }
+  });
+})();
+document.getElementById('conta').addEventListener('input',function(){
+  var d=this.value.replace(/\D/g,'');
+  if(!d){ this.value=''; return; }
+  var v=(parseInt(d,10)/100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  this.value=v;
+});
+
+function fileSel2(inp){
+  var f=inp.files&&inp.files[0]; var d=document.getElementById('drop2');
+  var t=document.getElementById('dropT2'); var ico=document.getElementById('dropIco2');
+  var err=document.getElementById('formErr'); err.style.display='none';
+  if(!f) return;
+  var okType=/\.(jpe?g|png|pdf)$/i.test(f.name);
+  var okSize=f.size<=10*1024*1024;
+  if(!okType){ inp.value=''; err.textContent='Formato não aceito. Envie JPG, PNG ou PDF.'; err.style.display='block'; return; }
+  if(!okSize){ inp.value=''; err.textContent='Arquivo acima de 10 MB. Envie um arquivo menor.'; err.style.display='block'; return; }
+  d.classList.add('ok'); ico.textContent='✅';
+  var kb=f.size>1048576 ? (f.size/1048576).toFixed(1)+' MB' : Math.round(f.size/1024)+' KB';
+  t.innerHTML='<b>'+f.name+'</b><small>'+kb+' · toque para trocar</small>';
+}
+(function(){
+  var d=document.getElementById('drop2');
+  ['dragover','dragenter'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='#830CBC';});});
+  ['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.style.borderColor='';});});
+  d.addEventListener('drop',function(e){
+    var f=e.dataTransfer.files;
+    if(f&&f.length){ var inp=document.getElementById('file2'); inp.files=f; fileSel2(inp); }
+  });
+})();
+</script>
+</body>
+</html>
