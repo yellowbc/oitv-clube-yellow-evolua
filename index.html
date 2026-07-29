@@ -167,6 +167,17 @@ input:focus,select:focus{outline:none;border-color:var(--purple);box-shadow:0 0 
 footer{position:relative;z-index:2;padding:24px 0 40px;text-align:center}
 .fine{font-size:11.5px;color:var(--plum);opacity:.85;max-width:560px;margin:0 auto;line-height:1.6}
 .sign{font-weight:700;color:var(--plum);margin-top:14px;font-size:13px}
+.kwhtip{display:flex;gap:8px;align-items:flex-start;background:#F0FBF2;border:1.5px solid #B8E2C0;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:12.5px;color:#2E5A34;line-height:1.45}
+.kwhtip b{color:#1E7A2E}
+.kwhlink{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;cursor:pointer}
+.kwhlink:hover{text-decoration:underline}
+.kwhhelp{display:none;margin-top:10px;background:#faf4fe;border:1.6px solid var(--line);border-radius:14px;padding:14px 16px}
+.kwhhelp-t{font-size:12.5px;color:var(--plum);line-height:1.55}
+.billmock{margin:10px 0;background:#fff;border:1px solid #e6d6f2;border-radius:10px;padding:10px 12px;font-size:12.5px}
+.bm-title{font-weight:800;color:#666;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;border-bottom:1px solid #eee;padding-bottom:5px;margin-bottom:5px}
+.bm-row{display:flex;justify-content:space-between;gap:10px;padding:4px 0;color:#555}
+.bm-row.hl{background:#FFF6D9;border:1px solid #F2D98A;border-radius:8px;padding:7px 8px;margin:3px -4px;font-weight:700;color:var(--ink)}
+.bm-num{background:var(--purple);color:#fff;padding:1px 9px;border-radius:6px;font-weight:800}
 .err{color:#b4232a;font-size:13px;margin-top:8px;display:none}
 .drop{border:2px dashed #C9A0E8;border-radius:16px;background:#FBF7FE;padding:22px 16px;text-align:center;
   cursor:pointer;transition:.15s}
@@ -221,6 +232,20 @@ footer{position:relative;z-index:2;padding:24px 0 40px;text-align:center}
     <label for="conta">Valor médio da sua conta de luz</label>
     <div class="field"><span class="rs">R$</span>
       <input type="text" id="conta" class="rsi" inputmode="numeric" placeholder="" autocomplete="off"></div>
+    <label for="kwh">Consumo médio em kWh <span class="lblhint">(está na sua conta, em "Consumo kWh")</span></label>
+    <input type="text" id="kwh" inputmode="numeric" placeholder="Ex.: 250" autocomplete="off">
+    <div class="kwhtip">💡 <span>Informar o kWh deixa a simulação <b>bem mais precisa</b>. Não tem em mãos? Deixe em branco — estimamos pelo valor da conta.</span></div>
+    <a href="#" id="kwhHelpBtn" class="kwhlink" onclick="toggleKwhHelp(event)">📄 Onde encontro na minha conta? ›</a>
+    <div id="kwhHelp" class="kwhhelp">
+      <p class="kwhhelp-t">Na sua conta <b>Cemig</b>, procure pelo campo <b>"Consumo kWh"</b> (área <i>Informações Técnicas</i>):</p>
+      <div class="billmock">
+        <div class="bm-title">Informações Técnicas</div>
+        <div class="bm-row"><span>Tipo de Medição</span><span>Energia kWh</span></div>
+        <div class="bm-row"><span>Leitura Anterior / Atual</span><span>3.047 / 3.174</span></div>
+        <div class="bm-row hl"><span>Consumo kWh</span><span class="bm-num">127</span></div>
+      </div>
+      <p class="kwhhelp-t">Também aparece no <b>"Histórico de Consumo"</b>, na coluna <b>"Cons. kWh"</b> — se quiser, use a média dos últimos meses.</p>
+    </div>
     <label>Tipo de ligação <span class="lblhint">(está escrito na sua conta de luz)</span></label>
     <div class="seg seg3" id="ligSeg">
       <button type="button" class="segbtn" data-v="mono" onclick="ligSel(this)">Monofásica</button>
@@ -331,7 +356,7 @@ footer{position:relative;z-index:2;padding:24px 0 40px;text-align:center}
 </div>
 
 <footer><div class="wrap">
-  <p class="fine">Oferta exclusiva para clientes Oi TV com fatura quitada. Consumo médio mínimo: monofásico 164 · bifásico 184 · trifásico 234 kWh/mês. Válido na área de concessão da Cemig (MG). Não elegível: baixa renda/tarifa social, média e alta tensão, conta com débito em aberto ou que já receba desconto de outro serviço de energia. Saída com aviso de 90 dias. Valores da simulação são estimados e confirmados na análise da conta.</p>
+  <p class="fine">Oferta exclusiva para clientes Oi TV com fatura quitada. Consumo médio mínimo: 120 kWh/mês. Válido na área de concessão da Cemig (MG). Não elegível: baixa renda/tarifa social, média e alta tensão, conta com débito em aberto ou que já receba desconto de outro serviço de energia. Saída com aviso de 90 dias. Valores da simulação são estimados e confirmados na análise da conta.</p>
   <p class="sign">Parceria Oi TV + Clube Yellow + Evolua</p>
 </div></footer>
 
@@ -342,7 +367,7 @@ function brl(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximum
 function brl0(v){return v.toLocaleString('pt-BR',{maximumFractionDigits:0});}
 function faixaMeses(kwh){ if(kwh<=120)return 3; if(kwh<=200)return 6; if(kwh<=300)return 9; return 12; }
 // Consumo mínimo Evolua (kWh/mês) por tipo de ligação
-var MINKWH={mono:164,bi:184,tri:234};
+var MIN_KWH=120;
 // Desconto variável por faixa de consumo (base tabela Evolua) — teto máximo 20%
 function pctDesc(kwh){ if(kwh<=219)return 0.16; if(kwh<=499)return 0.18; return 0.20; }
 
@@ -366,14 +391,16 @@ function simular(){
   if(!conta||conta<=0){ err.textContent='Informe o valor da sua conta de luz.'; err.style.display='block'; return; }
 
   var lig=(document.querySelector('#ligSeg .segbtn.active')||{}).dataset ? document.querySelector('#ligSeg .segbtn.active').dataset.v : 'bi';
-  var ligNome=(lig==='mono'?'monofásica':lig==='tri'?'trifásica':'bifásica');
-  var kwh=Math.round(conta/TARIFA);
-  var min=MINKWH[lig]||184;
+  // Consumo: usa o kWh informado (mais preciso); se vazio, estima pelo valor da conta
+  var kwhRaw=(document.getElementById('kwh').value||'').replace(/[^0-9]/g,'');
+  var kwhInformado=kwhRaw?parseInt(kwhRaw,10):0;
+  var estimado=!(kwhInformado>0);
+  var kwh=estimado?Math.round(conta/TARIFA):kwhInformado;
 
-  // Elegibilidade: abaixo do consumo mínimo da Evolua, a contratação não é possível
-  if(kwh<min){
+  // Elegibilidade: piso mínimo de 120 kWh/mês (base: post de cashback)
+  if(kwh<MIN_KWH){
     document.getElementById('result').style.display='none';
-    err.innerHTML='Pelo consumo estimado (~'+kwh+' kWh/mês), a contratação ainda <b>não é elegível</b> — o mínimo para ligação '+ligNome+' é de '+min+' kWh/mês. Se a sua conta for maior, revise o valor; ou fale com um especialista para confirmar.';
+    err.innerHTML='Pelo consumo '+(estimado?'estimado ':'')+'(~'+kwh+' kWh/mês), a contratação ainda <b>não é elegível</b> — o mínimo é de '+MIN_KWH+' kWh/mês. '+(estimado?'Informe o consumo em kWh (está na conta) para conferir, ou fale':'Fale')+' com um especialista para confirmar.';
     err.style.display='block';
     return;
   }
@@ -392,11 +419,12 @@ function simular(){
 
   document.getElementById('rMeses').textContent=meses;
   document.getElementById('rGiftTitle').textContent=(meses===1?'mês':'meses')+' de Clube Yellow grátis';
-  document.getElementById('rNote').textContent='Como calculamos: estimamos seu consumo (~'+kwh+' kWh/mês) pela tarifa de referência (R$ 1,20/kWh) e aplicamos o desconto da sua faixa ('+Math.round(pct*100)+'%, variando de 16% a 20% conforme o consumo) sobre a energia compensada — parte da conta (iluminação pública e custo de disponibilidade) segue sendo cobrada pela distribuidora, por isso o desconto não incide sobre a fatura inteira. O valor exato é confirmado pelo especialista na análise da sua conta — sem compromisso.';
+  document.getElementById('rNote').textContent='Como calculamos: '+(estimado?'estimamos seu consumo em ~'+kwh+' kWh/mês pelo valor da conta e pela tarifa da Cemig (R$ 1,20/kWh)':'usamos o consumo de '+kwh+' kWh/mês que você informou')+' e aplicamos o desconto da sua faixa ('+Math.round(pct*100)+'%, variando de 16% a 20% conforme o consumo) sobre a energia compensada — parte da conta (iluminação pública e custo de disponibilidade) segue sendo cobrada pela distribuidora, por isso o desconto não incide sobre a fatura inteira. O valor exato é confirmado pelo especialista na análise da sua conta — sem compromisso.';
 
   document.getElementById('result').style.display='block';
   document.getElementById('result').scrollIntoView({behavior:'smooth',block:'start'});
 }
+function toggleKwhHelp(e){ e.preventDefault(); var h=document.getElementById('kwhHelp'); var open=(h.style.display!=='none'&&h.style.display!==''); h.style.display=open?'none':'block'; document.getElementById('kwhHelpBtn').innerHTML=open?'📄 Onde encontro na minha conta? ›':'📄 Ocultar ˅'; }
 function irContratar(){ document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'start'}); }
 function enviar(){
   var err=document.getElementById('formErr'); err.style.display='none';
